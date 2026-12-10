@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CampusCare – Your school, better managed</title>
+<meta name="claude:search" content="CampusCare is a working prototype of a school maintenance and service-request website, proposed for a primary school. People create an account and profile as a student or teacher, raise requests with photos, and track them. Admins assign cleaning and maintenance teams, staff upload completion proof, and requesters verify the work. Clean blue dashboard like a facilities helpdesk.">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f7fb;--sf:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--pr:#2563eb;--pb:#2563eb;--prt:#e8f0fe;--ok:#15803d;--okt:#dcfce7;--wn:#b45309;--wnt:#fef3c7;--er:#dc2626;--ert:#fee2e2;--vi:#6d28d9;--vit:#ede9fe;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--sf:#121b2e;--tx:#e6ebf5;--mu:#94a3b8;--bd:#25314b;--pr:#6ea8fe;--prt:#172a4d;--ok:#4ade80;--okt:#12301f;--wn:#fbbf24;--wnt:#3a2a0c;--er:#f87171;--ert:#3b1618;--vi:#a78bfa;--vit:#261c47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--sf:#121b2e;--tx:#e6ebf5;--mu:#94a3b8;--bd:#25314b;--pr:#6ea8fe;--prt:#172a4d;--ok:#4ade80;--okt:#12301f;--wn:#fbbf24;--wnt:#3a2a0c;--er:#f87171;--ert:#3b1618;--vi:#a78bfa;--vit:#261c47;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--sf);border-bottom:1px solid var(--bd)}
+.in{max-width:980px;margin:auto;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center}.brand small{display:block;color:var(--mu);font-size:12px}
+.lg{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0f2a5c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.nav{display:flex;gap:2px}.nav button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mu);padding:8px 12px;border-radius:9px;font:inherit;font-weight:500;cursor:pointer}.nav .on{background:var(--prt);color:var(--pr)}
+.me{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--tx);font:inherit;cursor:pointer}.me em{font-style:normal;font-weight:500}
+.av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:600;flex:none}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:22px 0 10px}.sub{color:var(--mu);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}.st b{font-size:22px;display:block;word-break:break-word}.st span{color:var(--mu);font-size:12.5px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.cta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--prt),var(--sf))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px}
+.tiles button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;font-size:13px;font-weight:500;cursor:pointer}.tiles button:hover{border-color:var(--pr)}.tiles span{font-size:22px}
+.it{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.it:hover{border-color:var(--pr)}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.id{font:600 12px ui-monospace,monospace;color:var(--mu)}.r1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tt{font-weight:600;margin:4px 0}.mt{color:var(--mu);font-size:13px}.c{text-align:center}
+.lk{background:none;border:0;color:var(--pr);font:inherit;cursor:pointer;padding:0 0 12px}
+.note{background:var(--wnt);color:var(--wn);padding:8px 12px;border-radius:8px;font-size:13px}.empty{text-align:center;color:var(--mu)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mu);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);outline-offset:1px}
+.card>input,.card>textarea{margin:10px 0}.sr{margin:0 0 4px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--bd);color:var(--tx)}
+.btn.pr{background:var(--pb);color:#fff}.btn.dg{background:var(--ert);color:var(--er)}.btn.w{width:100%}
+.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.meta span{display:block;color:var(--mu);font-size:12px}
+.ph{display:flex;gap:10px;flex-wrap:wrap}.ph figure{margin:0}.ph img{width:100%;max-width:280px;border-radius:10px;border:1px solid var(--bd)}.ph figcaption{font-size:12px;color:var(--mu)}
+#pv img{max-width:200px;border-radius:10px;margin:0 0 12px}
+.tl>div{display:flex;gap:12px;padding:6px 0}.tl i{width:10px;height:10px;border-radius:50%;background:var(--pb);margin-top:6px;flex:none}.tl small{display:block;color:var(--mu);font-size:12px}
+.sp{display:flex;margin:14px 0}.sp>div{flex:1;text-align:center;font-size:11px;color:var(--mu);position:relative}.sp>div::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--bd)}.sp>div:first-child::before{display:none}
+.sp i{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:var(--bd);color:var(--mu);font-style:normal;font-weight:700;font-size:12px}
+.sp .on{color:var(--tx)}.sp .on::before{background:var(--pb)}.sp .on i{background:var(--pb);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chips button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.chips .on{background:var(--pb);color:#fff;border-color:var(--pb)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}.bar span{width:170px;flex:none}.bar i{height:8px;border-radius:4px;background:var(--pb)}.bar em{font-style:normal;color:var(--mu)}
+.pf,.ur{display:flex;gap:14px;align-items:center}.ur{gap:12px}.ur .btn{margin-left:auto}
+.au{max-width:440px;margin:0 auto;padding:28px 16px 40px}.hero{text-align:center;margin-bottom:18px}.hero .lg{width:56px;height:56px;font-size:20px;border-radius:14px;margin:0 auto 10px}
+.hero ul{list-style:none;padding:0;margin:10px 0 0;color:var(--mu);font-size:14px}
+.seg{display:flex;background:var(--bg);padding:3px;border-radius:10px;margin-bottom:16px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-weight:600;color:var(--mu);cursor:pointer}.seg .on{background:var(--sf);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.err{color:var(--er);font-size:13px;min-height:20px;margin-bottom:6px}.demo{text-align:center;margin-top:16px}.demo .chips{justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0f172a;color:#fff;border:1px solid #334155;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%;font-size:14px}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.nav{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--sf);border-top:1px solid var(--bd);justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px}.me em{display:none}.wrap{padding-bottom:96px}.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:520px){.bar span{width:110px}.two{grid-template-columns:1fr}}
+</style></head><body>
+<div id="app"></div><div id="t" class="toast" role="status"></div>
+<script>
+const KEY='campuscare.v3',SK='campuscare.session',DAY=864e5,PR=['Low','Medium','High','Urgent'],SLA={Urgent:1,High:2,Medium:4,Low:7};
+const TEAMS=['Cleaning Team A','Electrical Team','Plumbing Team','Maintenance Team'];
+const DEPTS=['Teaching staff','Office / administration','Support staff','Student','Parent / guardian','Other'];
+const CATS={student:['Drinking water and taps','Playground and open ground','Classroom furniture and walls','Cleaning and hygiene','Electrical','Plumbing','Other maintenance'],faculty:['Classroom maintenance','Classroom preparation','Playground and open ground','Drinking water and taps','Electrical','Cleaning and hygiene','Other maintenance']};
+const TILES2={student:[['Drinking water and taps','💧'],['Playground and open ground','🌳'],['Classroom furniture and walls','🪑'],['Cleaning and hygiene','🧹'],['Electrical','💡'],['Plumbing','🔧']],faculty:[['Classroom maintenance','🏫'],['Playground and open ground','🌳'],['Drinking water and taps','💧'],['Classroom preparation','📋']]};
+const TILES={student:[['Cleaning and hygiene','🧹'],['Electrical','⚡'],['Plumbing','🔧'],['Furniture and infrastructure','🪑'],['Mess and canteen','🍽️'],['Water supply','💧']],faculty:[['Classroom maintenance','🏫'],['Laboratory maintenance','🔬'],['Classroom preparation','📋'],['Electrical','⚡']]};
+const TONE={Submitted:['pr','prt'],Rejected:['er','ert'],Assigned:['vi','vit'],Accepted:['vi','vit'],'In Progress':['wn','wnt'],'Awaiting Verification':['wn','wnt'],Closed:['ok','okt'],Reopened:['er','ert']};
+const STEP={Submitted:0,Reopened:0,Rejected:0,Assigned:1,Accepted:1,'In Progress':2,'Awaiting Verification':3,Closed:4};
+const LABEL={student:'Student',faculty:'Teacher',staff:'Staff',admin:'Admin'};
+const IC={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',plus:'M12 5v14M5 12h14',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',users:'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',list:'M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01'};
+const NAV={student:[['home','Home','home'],['new','New request','plus'],['profile','Profile','user']],faculty:[['home','Home','home'],['new','New request','plus'],['profile','Profile','user']],staff:[['home','My tasks','list'],['profile','Profile','user']],admin:[['home','Requests','list'],['users','Users','users'],['reports','Reports','chart'],['profile','Profile','user']]};
+const ic=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const ago=t=>{const h=Math.round((Date.now()-t)/36e5);return h<1?'Just now':h<48?h+'h ago':Math.round(h/24)+'d ago'};
+const bd=s=>{const k=TONE[s]||['mu','bd'];return `<span class="b" style="color:var(--${k[0]});background:var(--${k[1]})">${esc(s)}</span>`};
+const od=r=>r.st!='Closed'&&r.st!='Rejected'&&Date.now()-r.created>SLA[r.pri]*DAY;
+const odb=r=>od(r)?'<span class="b" style="color:var(--er);background:var(--ert)">Overdue</span>':'';
+const av=(u,s=34)=>{let h=0;for(const c of u.name)h=(h*31+c.charCodeAt(0))%360;return `<span class="av" style="width:${s}px;height:${s}px;font-size:${s/2.6}px;background:hsl(${h},50%,42%)">${esc(u.name.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>`};
+const F={all:()=>1,review:r=>r.st=='Submitted'||r.st=='Reopened',active:r=>['Assigned','Accepted','In Progress'].includes(r.st),verify:r=>r.st=='Awaiting Verification',overdue:od,closed:r=>r.st=='Closed'||r.st=='Rejected'};
+async function hash(p,s){if(!(window.crypto&&crypto.subtle))return btoa(unescape(encodeURIComponent(s+':'+p)));const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function seed(){const n=Date.now(),h=36e5,U=(id,name,role,x)=>({id,name,role,email:id.slice(2)+'@campuscare.edu',ident:'',dept:'',phone:'',active:true,demo:true,created:n,...x});
+ const mk=(id,t,c,l,d,p,uid,st,tm,age,tl)=>({id,title:t,cat:c,loc:l,desc:d,pri:p,uid,st,team:tm,created:n-age*h,photo:null,done:null,note:'',rating:null,tl:tl.map(([a,x])=>({t:n-a*h,x}))});
+ const r4=mk('CC-2026-000004','Loose bench in classroom','Classroom furniture and walls','Classroom','One bench wobbles and needs tightening.','Low','u-fac','Closed','Maintenance Team',100,[[100,'Request submitted'],[90,'Assigned to Maintenance Team (Low priority)'],[80,'Maintenance Team accepted the task'],[30,'Work completed – proof uploaded, awaiting verification'],[28,'Verified by requester – closed']]);r4.rating=5;r4.cl=n-28*h;
+ return{seq:5,users:[U('u-adm','Admin Office','admin',{email:'admin@campuscare.edu',dept:'Office / administration'}),U('u-stu','Demo Student','student',{dept:'Student'}),U('u-fac','Demo Teacher','faculty',{dept:'Teaching staff'}),U('u-cln','Cleaning Staff','staff',{team:TEAMS[0]}),U('u-ele','Electrical Staff','staff',{team:TEAMS[1]}),U('u-plm','Plumbing Staff','staff',{team:TEAMS[2]}),U('u-mnt','Maintenance Staff','staff',{team:TEAMS[3]})],
+ reqs:[mk('CC-2026-000001','Clean drinking-water taps and surroundings','Drinking water and taps','Drinking-water tap area','The taps and the surface around them need routine cleaning checks.','High','u-stu','Assigned',TEAMS[0],30,[[30,'Request submitted'],[26,'Assigned to Cleaning Team A (High priority)']]),mk('CC-2026-000002','Regular cleaning of the open ground','Playground and open ground','Open ground','Some areas have litter and debris. A simple upkeep routine would make the space more usable.','Medium','u-fac','Submitted',null,5,[[5,'Request submitted']]),mk('CC-2026-000003','Classroom walls and fixtures show wear','Classroom furniture and walls','Classroom','Peeling paint and worn fixtures. Plan gradual repairs.','Medium','u-stu','In Progress',TEAMS[3],150,[[150,'Request submitted'],[148,'Assigned to Maintenance Team (Medium priority)'],[140,'Maintenance Team accepted the task'],[130,'Work started']]),r4]}}
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage is full, so recent photos may not be kept.')}};
+let S=load()||seed(),me=null,role,team,view={n:'home'},flt='all',q='',mode='login',pend=null;
+const usr=id=>S.users.find(u=>u.id==id)||{name:'Unknown user',role:'student'},get=id=>S.reqs.find(r=>r.id==id),val=i=>(($('#'+i)||{}).value||'').trim(),lg=(r,x)=>r.tl.push({t:Date.now(),x}),err=m=>{$('#er').textContent=m};
+const setMe=u=>{me=u;role=u.role;team=u.team};
+try{const su=S.users.find(u=>u.id==localStorage.getItem(SK)&&u.active);if(su)setMe(su)}catch(e){}
+function toast(m){const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),2800)}
+const base=()=>role=='admin'?S.reqs:role=='staff'?S.reqs.filter(r=>r.team==team):S.reqs.filter(r=>r.uid==me.id);
+const card=r=>`<button class="it" onclick="A.go('d','${r.id}')"><div class="r1"><span class="id">${r.id}</span>${bd(r.st)}${odb(r)}</div><div class="tt">${esc(r.title)}</div><div class="mt">${esc(r.cat)} · ${esc(r.loc)} · ${r.pri}${r.team?' · '+esc(r.team):''}</div><div class="mt">${ago(r.created)}</div></button>`;
+const cnt=(l,f)=>l.filter(f).length;
+function stats(l){
+ if(role=='admin')return[['Total',l.length],['Needs review',cnt(l,F.review)],['Active',cnt(l,F.active)],['Awaiting verification',cnt(l,F.verify)],['Overdue',cnt(l,od)],['Closed',cnt(l,r=>r.st=='Closed')]];
+ if(role=='staff')return[['New tasks',cnt(l,r=>r.st=='Assigned')],['In progress',cnt(l,r=>r.st=='Accepted'||r.st=='In Progress')],['Awaiting verification',cnt(l,F.verify)],['Completed',cnt(l,r=>r.st=='Closed')],['Overdue',cnt(l,od)]];
+ return[['Total',l.length],['Pending',cnt(l,r=>['Submitted','Assigned','Accepted','Reopened'].includes(r.st))],['In progress',cnt(l,r=>r.st=='In Progress')],['Needs your check',cnt(l,F.verify)],['Closed',cnt(l,r=>r.st=='Closed')]]}
+function listHtml(){const s=q.toLowerCase(),b=base(),l=b.filter(F[flt]).filter(r=>!s||(r.id+r.title+r.loc+r.cat).toLowerCase().includes(s)).sort((a,c)=>c.created-a.created);
+ return l.length?l.map(card).join(''):`<div class="card empty">${b.length?'No requests match.':role=='admin'||role=='staff'?'No requests yet.':'You haven’t raised any requests yet. Pick a category above to start.'}</div>`}
+function fHome(){const l=base(),hr=new Date().getHours(),gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',rq=role=='student'||role=='faculty';
+ const sub={student:'What needs fixing at school today?',faculty:'Report classroom and ground issues, or request preparation.',staff:'Here are the tasks for '+(team||'your team')+'.',admin:'Review requests and keep the campus running smoothly.'}[role];
+ const CH=role=='admin'?[['all','All'],['review','Needs review'],['active','Active'],['verify','Awaiting verification'],['overdue','Overdue'],['closed','Closed / rejected']]:[['all','All'],['active','Active'],['verify','Awaiting verification'],['closed','Closed']];
+ return `<h1>${gr}, ${esc(me.name.split(' ')[0])}</h1><p class="sub">${sub}</p>
+ ${rq?`<div class="card cta"><div><b>Need something fixed?</b><div class="mt">Raise a request and follow it until it’s done.</div></div><button class="btn pr" onclick="A.go('new')">+ Raise a request</button></div><div class="tiles">${TILES2[role].map(([c,e])=>`<button onclick="A.go('new','${c}')"><span>${e}</span>${c}</button>`).join('')}</div>`:''}
+ <div class="grid">${stats(l).map(s=>`<div class="st"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div>
+ <div class="chips">${CH.map(([k,t])=>`<button class="${k==flt?'on':''}" onclick="A.flt('${k}')">${t}</button>`).join('')}</div>
+ <input id="qs" class="sr" type="search" placeholder="Search by title, ID or location" value="${esc(q)}" oninput="A.q(this.value)">
+ <h2>${role=='staff'?'My tasks':role=='admin'?'Requests':'My requests'}</h2><div id="lst">${listHtml()}</div>`}
+function fRep(){const by={};S.reqs.forEach(r=>by[r.cat]=(by[r.cat]||0)+1);const mx=Math.max(1,...Object.values(by)),rt=S.reqs.filter(r=>r.rating),cl=S.reqs.filter(r=>r.cl);
+ const avg=rt.length?(rt.reduce((a,r)=>a+r.rating,0)/rt.length).toFixed(1)+' / 5':'No ratings yet',res=cl.length?(cl.reduce((a,r)=>a+r.cl-r.created,0)/cl.length/36e5).toFixed(1)+' h':'No closed requests yet';
+ return `<h1>Reports</h1><p class="sub">Live figures from all requests.</p><div class="grid"><div class="st"><b>${avg}</b><span>Average satisfaction</span></div><div class="st"><b>${res}</b><span>Average resolution time</span></div><div class="st"><b>${S.reqs.length}</b><span>Total requests</span></div></div><div class="card"><b>Requests by category</b>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/mx*50}%"></i><em>${v}</em></div>`).join('')}</div>`}
+const deptSel=v=>`<select id="dp">${DEPTS.map(d=>`<option${d==v?' selected':''}>${d}</option>`).join('')}</select>`;
+function fAuth(){const rg=mode=='reg';
+ return `<div class="au"><div class="hero"><div class="lg">CC</div><h1>CampusCare</h1><div class="sub" style="margin:0">Your school, better managed.</div><div class="mt">A proposed concept for Navin Samarth Vidyalaya Primary School</div><ul><li>Report dirty taps, damaged furniture or ground upkeep in a minute</li><li>Follow every request from report to fix</li><li>See photo proof when the work is done</li></ul></div>
+ <div class="card" onkeydown="if(event.key=='Enter')A.${rg?'reg':'login'}()"><div class="seg"><button class="${rg?'':'on'}" onclick="A.mode('login')">Log in</button><button class="${rg?'on':''}" onclick="A.mode('reg')">Create account</button></div>
+ ${rg?`<label>Full name<input id="nm" autocomplete="name"></label><div class="two"><label>I am a<select id="rl"><option value="student">Student</option><option value="faculty">Teacher</option></select></label><label>ID number<input id="ix" placeholder="Roll / employee no."></label></div>`:''}
+ <label>College email<input id="em" type="email" autocomplete="email" placeholder="you@college.edu"></label>
+ ${rg?`<div class="two"><label>Class / department${deptSel('')}</label><label>Phone (optional)<input id="ph" type="tel" autocomplete="tel"></label></div>`:''}
+ <label>Password<input id="pw" type="password" autocomplete="${rg?'new':'current'}-password" placeholder="At least 6 characters"></label>
+ <div id="er" class="err" role="alert"></div><button class="btn pr w" onclick="A.${rg?'reg':'login'}()">${rg?'Create my account':'Log in'}</button>
+ <p class="mt c">Staff and admin accounts are created by the college administration.</p></div>
+ <div class="demo"><p class="mt">Just exploring? Open a sample account. The sample requests come from our DTI field visit observations.</p><div class="chips">${Object.keys(LABEL).map(k=>`<button onclick="A.demo('${k}')">${LABEL[k]}</button>`).join('')}</div><button class="lk" onclick="A.reset()">Reset all demo data</button></div></div>`}
+function fNew(){const pre=view.id;return `<button class="lk" onclick="A.go('home')">← Back</button><h1>Raise a request</h1><p class="sub">${role=='faculty'?'Report a classroom or ground issue, or ask for classroom preparation.':'Describe the problem so the right team can fix it quickly.'}</p>
+<div class="card"><label>Title<input id="ti" maxlength="80" placeholder="Short description of the issue"></label>
+<label>Category<select id="ca">${CATS[role].map(c=>`<option${c==pre?' selected':''}>${c}</option>`).join('')}</select></label>
+<label>Location<input id="lo" list="locs" placeholder="e.g. Near the main gate"><datalist id="locs">${['Drinking-water tap area','Open ground','Classroom','Corridor','Staff room','Washroom','School gate'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+<label>Priority (admin may adjust)<select id="pr">${PR.map(p=>`<option${p=='Medium'?' selected':''}>${p}</option>`).join('')}</select></label>
+<label>Description<textarea id="de" rows="4" placeholder="What is wrong, and where exactly?"></textarea></label>
+<label>Contact details (optional)<input id="co" value="${esc(me.phone)}" placeholder="Phone or room number"></label>
+<label>Photograph (optional)<input type="file" accept="image/*" onchange="A.photo(this)"></label><div id="pv"></div>
+<button class="btn pr" onclick="A.submit()">Submit request</button></div>`}
+function fDet(id){const r=get(id),back='<button class="lk" onclick="A.go(\'home\')">← Back</button>';
+ if(!r)return back+'<div class="card">Request not found.</div>';
+ const own=r.uid==me.id,mt=role=='staff'&&r.team==team,ad=role=='admin';
+ if(!(ad||own||mt))return back+'<div class="card">You don’t have access to this request.</div>';
+ let a='';
+ if(ad&&['Submitted','Reopened','Assigned'].includes(r.st))a+=`<div class="card"><b>Admin actions</b><div class="two" style="margin-top:10px"><label>Assign to<select id="tm">${TEAMS.map(t=>`<option${t==r.team?' selected':''}>${t}</option>`).join('')}</select></label><label>Priority<select id="pr">${PR.map(p=>`<option${p==r.pri?' selected':''}>${p}</option>`).join('')}</select></label></div><button class="btn pr" onclick="A.assign('${r.id}')">${r.st=='Assigned'?'Reassign':'Assign task'}</button>${r.st!='Assigned'?`<input id="rs" placeholder="Reason (required to reject)"><button class="btn dg" onclick="A.reject('${r.id}')">Reject request</button>`:''}</div>`;
+ if(mt&&r.st=='Assigned')a+=`<div class="card"><b>New task</b><div class="row"><button class="btn pr" onclick="A.acc('${r.id}')">Accept task</button></div><input id="rs" placeholder="Reason if you can’t take it"><button class="btn dg" onclick="A.dec('${r.id}')">Decline with reason</button></div>`;
+ if(mt&&r.st=='Accepted')a+=`<div class="card"><button class="btn pr" onclick="A.start('${r.id}')">Start work</button></div>`;
+ if(mt&&r.st=='In Progress')a+=`<div class="card"><b>Submit completion</b><label style="margin-top:10px">After-photo (required)<input type="file" accept="image/*" onchange="A.photo(this)"></label><div id="pv"></div><label>Completion note (optional)<textarea id="nt" rows="2"></textarea></label><button class="btn pr" onclick="A.done('${r.id}')">Mark completed</button></div>`;
+ if(own&&r.st=='Awaiting Verification')a+=`<div class="card"><b>Is the issue resolved?</b><label style="margin-top:10px">Rating<select id="rt">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></label><label>Feedback (required if reopening)<textarea id="fb" rows="2"></textarea></label><div class="row"><button class="btn pr" onclick="A.ver('${r.id}',1)">Confirm resolved</button><button class="btn dg" onclick="A.ver('${r.id}',0)">Reopen request</button></div></div>`;
+ const cur=STEP[r.st],u=usr(r.uid);
+ return `${back}<div class="card"><div class="r1"><span class="id">${r.id}</span>${bd(r.st)}${odb(r)}</div><h1>${esc(r.title)}</h1>
+${r.st=='Rejected'?'':`<div class="sp">${['Submitted','Assigned','In progress','Verify','Closed'].map((s,i)=>`<div class="${i<=cur?'on':''}"><i>${i<cur?'✓':i+1}</i>${s}</div>`).join('')}</div>`}
+<div class="meta"><div><span>Category</span>${esc(r.cat)}</div><div><span>Location</span>${esc(r.loc)}</div><div><span>Priority</span>${r.pri}</div><div><span>Assigned to</span>${esc(r.team||'Not yet assigned')}</div><div><span>Requested by</span>${esc(u.name)} (${LABEL[u.role]})</div><div><span>Submitted</span>${fmt(r.created)}</div></div>
+<p>${esc(r.desc)}</p>${r.contact?`<p class="mt">Contact: ${esc(r.contact)}</p>`:''}${r.declined&&!r.team?`<p class="note">Declined by staff – ${esc(r.declined)}</p>`:''}
+<div class="ph">${r.photo?`<figure><img src="${r.photo}" alt="Reported problem"><figcaption>Reported</figcaption></figure>`:''}${r.done?`<figure><img src="${r.done}" alt="Completed work"><figcaption>Completed</figcaption></figure>`:''}</div>
+${r.note?`<p class="mt">Staff note: ${esc(r.note)}</p>`:''}${r.rating?`<p class="mt">Rating: ${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</p>`:''}</div>${a}
+<h2>Timeline</h2><div class="card tl">${r.tl.slice().reverse().map(e=>`<div><i></i><div>${esc(e.x)}<small>${fmt(e.t)}</small></div></div>`).join('')}</div>`}
+function fProfile(){const n=S.reqs.filter(r=>r.uid==me.id).length;
+ return `<h1>My profile</h1><p class="sub">Keep your details up to date so staff can reach you.</p>
+<div class="card pf">${av(me,56)}<div><b>${esc(me.name)}</b><div class="mt">${esc(me.email)}</div><span class="b" style="color:var(--pr);background:var(--prt)">${LABEL[me.role]}${me.team?' · '+esc(me.team):''}</span> <span class="mt">${role=='staff'?'':n+' request'+(n==1?'':'s')+' raised'}</span></div></div>
+<div class="card"><b>Personal details</b><div class="two" style="margin-top:10px"><label>Full name<input id="nm" value="${esc(me.name)}"></label><label>ID number<input id="ix" value="${esc(me.ident)}"></label><label>Class / department${deptSel(me.dept)}</label><label>Phone<input id="ph" type="tel" value="${esc(me.phone)}"></label></div><button class="btn pr" onclick="A.saveProfile()">Save changes</button></div>
+${me.ph?`<div class="card"><b>Change password</b><label style="margin-top:10px">Current password<input id="op" type="password" autocomplete="current-password"></label><label>New password<input id="np" type="password" autocomplete="new-password"></label><button class="btn" onclick="A.pw()">Update password</button></div>`:''}
+<button class="btn dg" onclick="A.logout()">Log out</button>`}
+function fUsers(){return `<h1>Users</h1><p class="sub">Manage accounts and add cleaning or maintenance staff.</p>
+<div class="card"><b>Add a staff account</b><div class="two" style="margin-top:10px"><label>Full name<input id="sn"></label><label>Email<input id="se" type="email"></label><label>Temporary password<input id="sp" placeholder="At least 6 characters"></label><label>Team<select id="stm">${TEAMS.map(t=>`<option>${t}</option>`).join('')}</select></label></div><button class="btn pr" onclick="A.addStaff()">Create staff account</button></div>
+<h2>All accounts (${S.users.length})</h2>${S.users.map(u=>`<div class="card ur">${av(u)}<div><b>${esc(u.name)}</b><div class="mt">${esc(u.email)} · ${LABEL[u.role]}${u.team?' · '+esc(u.team):''}${u.active?'':' · Deactivated'}</div></div>${u.id==me.id?'<span class="mt" style="margin-left:auto">You</span>':`<button class="btn" onclick="A.tog('${u.id}')">${u.active?'Deactivate':'Activate'}</button>`}</div>`).join('')}`}
+function render(){
+ if(!me){$('#app').innerHTML=fAuth();return}
+ if((view.n=='users'||view.n=='reports')&&role!='admin')view={n:'home'};
+ const body=view.n=='new'&&role!='staff'&&role!='admin'?fNew():view.n=='d'?fDet(view.id):view.n=='profile'?fProfile():view.n=='users'?fUsers():view.n=='reports'?fRep():fHome();
+ $('#app').innerHTML=`<header class="hd"><div class="in"><div class="brand"><span class="lg">CC</span><div><b>CampusCare</b><small>Your school, better managed</small></div></div><nav class="nav" aria-label="Main">${NAV[role].map(([k,l,i])=>`<button class="${view.n==k||(k=='home'&&view.n=='d')?'on':''}" onclick="A.go('${k}')">${ic(i)}${l}</button>`).join('')}</nav><button class="me" onclick="A.go('profile')" aria-label="My profile">${av(me)}<em>${esc(me.name.split(' ')[0])}</em></button></div></header><main class="wrap">${body}</main>`}
+function mut(id,fn,msg){const r=get(id);if(!r)return;fn(r);save();render();toast(msg)}
+function login(u,msg){setMe(u);view={n:'home'};flt='all';q='';try{localStorage.setItem(SK,u.id)}catch(e){}render();toast(msg);scrollTo(0,0)}
+const A=window.A={
+ go(n,id){view={n,id};pend=null;render();scrollTo(0,0)},
+ mode(m){mode=m;render()},
+ async reg(){const nm=val('nm'),em=val('em').toLowerCase(),pw=$('#pw').value,ix=val('ix'),ph=val('ph');
+  if(!nm||!ix||!em)return err('Please fill in your name, ID number and email.');
+  if(!/^\S+@\S+\.\S+$/.test(em))return err('That email doesn’t look right.');
+  if(ph&&!/^[0-9+ ()-]{7,15}$/.test(ph))return err('Please enter a valid phone number.');
+  if(pw.length<6)return err('Password must be at least 6 characters.');
+  if(S.users.some(u=>u.email==em))return err('An account with this email already exists. Try logging in.');
+  const u={id:'u'+Date.now().toString(36),name:nm,role:val('rl'),email:em,ident:ix,dept:val('dp'),phone:ph,ph:await hash(pw,em),active:true,created:Date.now()};
+  S.users.push(u);save();login(u,'Welcome to CampusCare, '+nm.split(' ')[0]+'!')},
+ async login(){const em=val('em').toLowerCase(),u=S.users.find(x=>x.email==em);
+  if(!u||!u.ph||u.ph!=await hash($('#pw').value,em))return err(u&&u.demo?'Sample accounts open with the buttons below.':'Email or password is incorrect.');
+  if(!u.active)return err('This account has been deactivated. Please contact the administration.');
+  login(u,'Welcome back, '+u.name.split(' ')[0])},
+ demo(k){login(S.users.find(u=>u.demo&&u.role==k),'Signed in to a sample '+LABEL[k].toLowerCase()+' account')},
+ logout(){me=null;try{localStorage.removeItem(SK)}catch(e){}mode='login';render();scrollTo(0,0)},
+ saveProfile(){const n=val('nm'),p=val('ph');if(!n)return toast('Name can’t be empty.');if(p&&!/^[0-9+ ()-]{7,15}$/.test(p))return toast('Please enter a valid phone number.');Object.assign(me,{name:n,ident:val('ix'),dept:val('dp'),phone:p});save();render();toast('Profile updated')},
+ async pw(){const np=$('#np').value;if(me.ph!=await hash($('#op').value,me.email))return toast('Current password is incorrect.');if(np.length<6)return toast('New password must be at least 6 characters.');me.ph=await hash(np,me.email);save();render();toast('Password updated')},
+ async addStaff(){const n=val('sn'),em=val('se').toLowerCase(),p=$('#sp').value;if(!n||!/^\S+@\S+\.\S+$/.test(em))return toast('Enter a name and a valid email.');if(p.length<6)return toast('Password must be at least 6 characters.');if(S.users.some(u=>u.email==em))return toast('That email is already in use.');
+  S.users.push({id:'u'+Date.now().toString(36),name:n,role:'staff',team:val('stm'),email:em,ident:'',dept:'',phone:'',ph:await hash(p,em),active:true,created:Date.now()});save();render();toast('Staff account created for '+n)},
+ tog(id){const u=usr(id);u.active=!u.active;save();render();toast(u.name+(u.active?' activated':' deactivated'))},
+ flt(k){flt=k;render()},q(v){q=v;$('#lst').innerHTML=listHtml()},
+ photo(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pend=c.toDataURL('image/jpeg',.72);$('#pv').innerHTML=`<img src="${pend}" alt="Selected photo preview">`};im.onerror=()=>toast('That file could not be read as an image.');im.src=rd.result};rd.readAsDataURL(f)},
+ submit(){const t=val('ti'),l=val('lo'),d=val('de');if(!t||!l||!d)return toast('Please add a title, location and description.');
+  const id='CC-2026-'+String(S.seq++).padStart(6,'0');S.reqs.push({id,title:t,cat:val('ca'),loc:l,desc:d,pri:val('pr'),contact:val('co'),uid:me.id,st:'Submitted',team:null,created:Date.now(),photo:pend,done:null,note:'',rating:null,tl:[{t:Date.now(),x:'Request submitted by '+me.name}]});
+  save();pend=null;view={n:'d',id};render();toast('Request '+id+' submitted');scrollTo(0,0)},
+ assign(id){mut(id,r=>{r.team=val('tm');r.pri=val('pr');r.st='Assigned';lg(r,'Assigned to '+r.team+' ('+r.pri+' priority)')},'Task assigned')},
+ reject(id){const rs=val('rs');if(!rs)return toast('Please give a reason for rejecting.');mut(id,r=>{r.st='Rejected';lg(r,'Rejected by admin: '+rs)},'Request rejected')},
+ acc(id){mut(id,r=>{r.st='Accepted';lg(r,r.team+' accepted the task')},'Task accepted')},
+ dec(id){const rs=val('rs');if(!rs)return toast('Please give a reason for declining.');mut(id,r=>{r.declined=r.team+': '+rs;lg(r,r.team+' declined the task: '+rs);r.st='Submitted';r.team=null},'Task returned to admin');A.go('home')},
+ start(id){mut(id,r=>{r.st='In Progress';lg(r,'Work started')},'Work started')},
+ done(id){if(!pend)return toast('Please add an after-photo as proof.');mut(id,r=>{r.done=pend;r.note=val('nt');r.st='Awaiting Verification';lg(r,'Work completed – proof uploaded, awaiting verification')},'Completion submitted');pend=null},
+ ver(id,ok){const fb=val('fb');if(!ok&&!fb)return toast('Please say what is still unresolved.');mut(id,r=>{if(ok){r.st='Closed';r.cl=Date.now();r.rating=+val('rt');lg(r,'Verified by requester – closed'+(fb?': '+fb:''))}else{r.st='Reopened';lg(r,'Reopened by requester: '+fb)}},ok?'Request closed – thank you':'Request reopened')},
+ reset(){if(!A.rc){A.rc=1;setTimeout(()=>A.rc=0,4000);return toast('Tap again to erase all accounts and requests.')}A.rc=0;S=seed();save();toast('Demo data reset')}
+};
+render();
+</script></body></html>
